@@ -1,0 +1,217 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    width: 100%;
+}
+
+#header {
+    width: 100%;
+    height: 50px;
+    background: #0784c4;
+    color: white;
+    display: flex;
+    align-items: center;
+    position: fixed;
+}
+
+#name {
+    margin-left: 20px;
+    width: 150px;
+}
+
+#nav {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    margin-right: 40px;
+    height: 100%;
+    white-space: nowrap;
+}
+
+#nav li {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 10px;
+    cursor: pointer;
+    position: relative;
+}
+
+#home {
+    text-decoration: underline;
+}
+
+#main-photo {
+    background-image: url(img/main.jpeg);
+    background-size: cover;
+    background-position: center;
+    height: 700px;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#main-photo p {
+    font-size: 70px;
+    font-weight: bold;
+    text-shadow: 2px 2px 5px black;
+}
+
+footer {
+    width: 85%;
+    margin: 35px auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 55px 35px;
+}
+
+.footer-photo {
+    text-align: center;
+}
+
+.footer-image {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    display: block;
+}
+
+.footer-button {
+    width: 90%;
+    margin-top: 25px;
+    padding: 9px;
+    background-color: #0784c4;
+    color: white;
+    border: none;
+    border-radius: 2px;
+}
+
+.footer-button:hover {
+    cursor: pointer;
+    background-color: white;
+    color: #0784c4;
+    border: 1px solid #0784c4;
+}
+
+.button {
+    text-decoration: none;
+    color: white;
+}
+
+.burger {
+    height: 24px;
+    width: 24px;
+    display: block;
+    margin-left: 20px;
+    background-image: url(img/Icon-Burger-menu.png);
+}
+
+.burger:hover {
+    background-image: url(img/Icon-Burger-menu-hover.png);
+}
+
+.menu {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    transform: translateX(-100%);
+    transition: transform 1000ms;
+    background-color: #0784c4;
+    padding: 32px 20px;
+    height: 100vh;
+    box-sizing: border-box;
+    background-size: cover;
+    background-position: top center;
+}
+
+.menu-button-close {
+    margin-bottom: auto;
+    height: 24px;
+    width: 24px;
+    display: block;
+    background-image: url(img/Icon-Close.png);
+}
+
+.menu:target {
+    transform: translateX(0);
+    transition: transform 1000ms;
+}
+
+.navs {
+    height: calc(100vh - 100px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.navs ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+    font-size: xx-large;
+}
+
+.buttons:hover {
+    text-decoration: underline;
+    text-underline-offset: 8px;
+}
+
+.buttons {
+    text-decoration: none;
+    color: white;
+    list-style: none;
+    align-items: center;
+    padding-bottom: 32px;
+}
+
+#header:has(#menu:target) #nav {
+    display: none;
+}
+
+@media (max-width: 600px){
+    #name {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        margin: 0;
+        width: auto;
+    }
+
+    #nav{
+        display: none;
+    }
+
+    .navs ul{
+        font-size: medium;
+    }
+
+    #header:has(#menu:target) #name{
+        display: none;
+    }
+
+    footer {
+        padding: 15px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .footer-image {
+        width: 100%;
+        height: auto;
+    }
+
+    #main-photo p {
+        font-size: 35px;
+    }
+}
